@@ -90,7 +90,9 @@ class cachedproperty:
         self.f = f
 
     def __get__(self, obj, type):
-        obj = obj or type
+        # Class access is supported, but a falsy instance must not be
+        # mistaken for class access (e.g. __len__() == 0).
+        obj = type if obj is None else obj
         value = self.f(obj)
         setattr(obj, self.f.__name__, value)
         return value
